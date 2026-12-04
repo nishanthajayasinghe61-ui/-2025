@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <!-- Viewport settings for responsive mobile, tablet, and desktop rendering -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>බෞද්ධ ශිෂ්ටාචාරය I (2024) - උසස් පෙළ MCQ ප්‍රශ්නාවලිය</title>
+
+  <!-- Load Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Google Font: Noto Sans Sinhala & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    // Configure Tailwind font family and custom theme colors
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Sinhala"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            saffron: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              500: '#d97706',
+              600: '#b45309',
+              700: '#92400e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and clean Sinhala typographic legibility */
+    body {
+      font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.75;
+    }
+
+    .option-card {
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .option-card:active {
+      transform: scale(0.992);
+    }
+
+    .nav-btn {
+      transition: all 0.15s ease;
+    }
+
+    /* Subtle scrollbar for navigator grid on smaller screens */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- Top Navigation & Mode Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Title & Paper Info -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+          ධ
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">
+            බෞද්ධ ශිෂ්ටාචාරය I (2024) — MCQ ප්‍රශ්නාවලිය
+          </h1>
+          <p class="text-xs text-slate-500 truncate">
+            අ.පො.ස. (උසස් පෙළ) විභාගය · ප්‍රශ්න 1 – 50 · AL/2024/45/S-I
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Timer / Actions -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end">
+        <!-- Mode Toggle -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="ප්‍රශ්නාවලි ආකෘතිය">
+          <button
+            id="btnModeInstant"
+            type="button"
+            onclick="switchMode('instant')"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-amber-600 text-white shadow-sm"
+          >
+            පිළිතුරු වහාම පරීක්ෂා කරන්න
+          </button>
+          <button
+            id="btnModeExam"
+            type="button"
+            onclick="switchMode('exam')"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70"
+          >
+            විභාග ආකෘතිය (120 min)
+          </button>
+        </div>
+
+        <!-- Exam Countdown Timer (Visible in Exam Mode) -->
+        <div
+          id="timerBox"
+          class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-semibold text-xs sm:text-sm"
+        >
+          <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+          </svg>
+          <span id="timerDisplay">120:00</span>
+        </div>
+
+        <!-- Submit All Button (Visible in Exam Mode or anytime to finish) -->
+        <button
+          id="btnSubmitTop"
+          type="button"
+          onclick="openConfirmSubmitModal()"
+          class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+        >
+          සියල්ල භාර දෙන්න
+        </button>
+      </div>
+    </div>
+
+    <!-- Overall Progress Bar -->
+    <div class="w-full h-2 bg-slate-200 overflow-hidden">
+      <div
+        id="progressBarFill"
+        class="h-full bg-amber-600 transition-all duration-300"
+        style="width: 0%;"
+      ></div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
+    <!-- Status Banner / Alert Box (Replaces alert/confirm) -->
+    <div id="statusBanner" class="hidden mb-5 rounded-2xl border p-4 text-sm font-medium flex items-center justify-between gap-3">
+      <span id="statusBannerText"></span>
+      <button type="button" onclick="hideBanner()" class="text-xs underline opacity-75 hover:opacity-100">වසන්න</button>
+    </div>
+
+    <!-- Quiz Workspace Grid: Question Card (Left/Main) + Navigator & Score Summary (Right Sidebar) -->
+    <div id="quizWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column: Question Card & Controls (8 cols on lg) -->
+      <section class="lg:col-span-8 space-y-4">
+        <!-- Question Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-7">
+          <!-- Question Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span
+                id="qNumberBadge"
+                class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-amber-100 text-amber-800 font-bold text-sm"
+              >
+                ප්‍රශ්නය 1 / 50
+              </span>
+              <span
+                id="qReviewPill"
+                class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-semibold"
+              >
+                ★ සමාලෝචනය සඳහා සලකුණු කර ඇත
+              </span>
+            </div>
+
+            <button
+              id="btnMarkReview"
+              type="button"
+              onclick="toggleMarkForReview()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 hover:border-purple-400 hover:bg-purple-50 text-slate-700 text-xs sm:text-sm font-medium transition"
+            >
+              <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+              </svg>
+              <span id="markReviewLabel">පසුව බැලීමට සලකුණු කරන්න</span>
+            </button>
+          </div>
+
+          <!-- Question Stem & Statements -->
+          <div id="qStemContainer" class="mb-6 space-y-3 text-slate-900 text-base sm:text-[17px] font-medium">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Options List (1) to (5) -->
+          <div id="optionsContainer" class="space-y-3">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Instant Feedback & Explanation Box -->
+          <div id="instantFeedbackBox" class="hidden mt-6 rounded-2xl border p-4 sm:p-5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span id="feedbackTitle" class="font-bold text-sm sm:text-base"></span>
+              <span id="feedbackCorrectBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <p id="feedbackExplanation" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Bottom Question Navigation Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+          <button
+            id="btnPrev"
+            type="button"
+            onclick="goToQuestion(currentIndex - 1)"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-800 text-sm font-semibold transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M15 19l-7-7 7-7"></path>
+            </svg>
+            <span>පෙර ප්‍රශ්නය</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="btnClearAnswer"
+              type="button"
+              onclick="clearCurrentAnswer()"
+              class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition"
+            >
+              පිළිතුර ඉවත් කරන්න
+            </button>
+            <button
+              id="btnFinishQuiz"
+              type="button"
+              onclick="openConfirmSubmitModal()"
+              class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition"
+            >
+              ප්‍රතිඵල බලන්න
+            </button>
+          </div>
+
+          <button
+            id="btnNext"
+            type="button"
+            onclick="goToQuestion(currentIndex + 1)"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:opacity-40 disabled:pointer-events-none text-white text-sm font-semibold shadow-sm transition"
+          >
+            <span>ඊළඟ ප්‍රශ්නය</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Live Score & Question Navigator (4 cols on lg) -->
+      <aside class="lg:col-span-4 space-y-5">
+        <!-- Score & Progress Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-slate-900 text-base">ලකුණු හා ප්‍රගතිය</h2>
+            <span id="answeredCountLabel" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+              0 / 50 පිළිතුරු සපයා ඇත
+            </span>
+          </div>
+
+          <!-- Live Score Metrics (Shown clearly in Instant Check or after submission) -->
+          <div id="liveScoreGrid" class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+              <div id="statCorrect" class="text-xl font-bold text-emerald-700">0</div>
+              <div class="text-xs text-emerald-800 mt-0.5">නිවැරදි</div>
+            </div>
+            <div class="rounded-xl bg-rose-50 border border-rose-200 p-3">
+              <div id="statWrong" class="text-xl font-bold text-rose-700">0</div>
+              <div class="text-xs text-rose-800 mt-0.5">වැරදි</div>
+            </div>
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3">
+              <div id="statPercent" class="text-xl font-bold text-amber-700">0%</div>
+              <div class="text-xs text-amber-800 mt-0.5">ප්‍රතිශතය</div>
+            </div>
+          </div>
+
+          <p id="examHiddenScoreNote" class="hidden text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-3">
+            විභාග ආකෘතියේදී අවසාන ප්‍රතිඵලය "සියල්ල භාර දෙන්න" ක්ලික් කළ පසු හෝ කාලය අවසන් වූ පසු පෙන්වනු ලැබේ.
+          </p>
+        </div>
+
+        <!-- Question Navigator Grid (1-50) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-slate-900 text-base">ප්‍රශ්න සංචාලකය (1 – 50)</h2>
+            <button
+              type="button"
+              onclick="resetQuiz()"
+              class="text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline"
+            >
+              යළි අරඹන්න
+            </button>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-600">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-amber-600 inline-block"></span>
+              වත්මන්
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-sky-100 border border-sky-400 inline-block"></span>
+              පිළිතුරු දුන්
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-purple-100 border border-purple-400 inline-block"></span>
+              සලකුණු කළ
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+              ඉතිරි
+            </span>
+          </div>
+
+          <!-- 50 Buttons Grid -->
+          <div id="navigatorGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Results & Review Section (Shown after submitting / finishing) -->
+    <section id="resultsSection" class="hidden space-y-6">
+      <!-- Summary Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">
+              ප්‍රතිඵල වාර්තාව · 2024 බෞද්ධ ශිෂ්ටාචාරය I
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">ඔබේ ප්‍රතිඵලය</h2>
+            <p id="resultGradeMessage" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onclick="backToQuizReview()"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 text-sm font-semibold transition"
+            >
+              ප්‍රශ්න පත්‍රයට යන්න
+            </button>
+            <button
+              type="button"
+              onclick="resetQuiz()"
+              class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-sm transition"
+            >
+              නැවත උත්සාහ කරන්න
+            </button>
+          </div>
+        </div>
+
+        <!-- Final Breakdown Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-semibold text-slate-500">මුළු ලකුණු</div>
+            <div id="finalScoreText" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">0 / 50</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-semibold text-amber-700">ප්‍රතිශතය</div>
+            <div id="finalPercentText" class="text-2xl sm:text-3xl font-bold text-amber-700 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-semibold text-emerald-700">නිවැරදි පිළිතුරු</div>
+            <div id="finalCorrectText" class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">0</div>
+          </div>
+          <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4">
+            <div class="text-xs font-semibold text-rose-700">වැරදි / පිළිතුරු නොදුන්</div>
+            <div id="finalWrongText" class="text-2xl sm:text-3xl font-bold text-rose-700 mt-1">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Question-by-Question Review -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900">සියලු ප්‍රශ්න සමාලෝචනය (1 – 50)</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button
+              type="button"
+              onclick="setReviewFilter('all')"
+              id="filterAll"
+              class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold"
+            >
+              සියල්ල (50)
+            </button>
+            <button
+              type="button"
+              onclick="setReviewFilter('incorrect')"
+              id="filterIncorrect"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold"
+            >
+              වැරදි / මගහැරුණු
+            </button>
+            <button
+              type="button"
+              onclick="setReviewFilter('correct')"
+              id="filterCorrect"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold"
+            >
+              නිවැරදි
+            </button>
+          </div>
+        </div>
+
+        <div id="reviewListContainer" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmation Modal (Non-blocking UI modal instead of confirm()) -->
+  <div
+    id="confirmModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">පිළිතුරු පත්‍රය භාර දීම තහවුරු කරන්න</h3>
+      <p id="confirmModalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button
+          type="button"
+          onclick="closeConfirmSubmitModal()"
+          class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition"
+        >
+          තවදුරටත් පරීක්ෂා කරන්න
+        </button>
+        <button
+          type="button"
+          onclick="finalizeSubmission()"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition"
+        >
+          භාර දී ප්‍රතිඵල බලන්න
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+    අ.පො.ස. (උසස් පෙළ) · 2024 බෞද්ධ ශිෂ්ටාචාරය I (MCQ) · අධ්‍යයන අභ්‍යාස යෙදුම
+  </footer>
+
+  <script>
+    /**
+     * Complete dataset of all 50 MCQ questions from the 2024 G.C.E. A/L Buddhist Civilization Part I
+     * (AL/2024/45/S-I) Sinhala Medium paper, with accurate options (1)-(5), answer keys, and explanations.
+     */
+    const QUESTIONS = [
+      {
+        id: 1,
+        stem: "බ්‍රාහ්මණ සම්ප්‍රදායට අයත් ප්‍රමුඛ ඉගැන්වීමක් වූ ආපද් ධර්ම හා සම්බන්ධ පහත සඳහන් ප්‍රකාශ හොඳින් කියවන්න.",
+        statements: [
+          "A - ශුද්‍රයාට ආපද් ධර්ම අහිමි විය.",
+          "B - ආපද් ධර්ම දේව නිර්මාණවාදී බ්‍රාහ්මණ ආගමික ඉගැන්වීමකි.",
+          "C - ආපද් ධර්ම මගින් පහළ කුලවල අයට ඉහළ කුලවලට අයත් රැකියාවල නියැලීමට අවස්ථාව ලැබුණි.",
+          "D - ආපදාපන්න අවස්ථාවලදී බමුණෝ සමාජයේ යහ පැවැත්ම වෙනුවෙන් පෙරමුණ ගෙන කටයුතු කළහ.",
+          "E - ආපද් ධර්ම ක්‍රියාත්මක කිරීමේ බලය ක්ෂත්‍රියන්ට පවරා තිබුණි."
+        ],
+        tail: "ඉහත සඳහන් ප්‍රකාශ අතුරින් ආපද් ධර්ම සම්බන්ධයෙන් නිවැරදි ප්‍රකාශ දෙක ඇතුළත් වරණය තෝරන්න.",
+        options: [
+          "A සහ B",
+          "A සහ C",
+          "B සහ C",
+          "B සහ D",
+          "B සහ E"
+        ],
+        correct: 2,
+        explanation: "ආපද් ධර්ම (විපත්ති කාලවලදී අනුගමනය කළ හැකි වෘත්තීය/කුල ලිහිල් කිරීම්) අනුව ශුද්‍රයාට විශේෂ ආපද් ධර්ම වරප්‍රසාද නොලැබුණු අතර (A), දුෂ්කර අවස්ථාවලදී පහළ වර්ණ/කුලවල අයට ඉහළ වර්ණවල රැකියා කිරීමට අවසර සැලසිණි (C). එබැවින් නිවැරදි වරණය (2) A සහ C වේ."
+      },
+      {
+        id: 2,
+        stem: "බුද්ධකාලීන භාරතීය සමාජය ක්‍රමයෙන් වාණිජකරණයට හා නාගරීකරණයට නතු වූ බව තහවුරු කෙරෙන සාධක රැසක් හඳුනාගත හැකි ය. පහත සඳහන් ප්‍රකාශ අතර ඒ හා සම්බන්ධ සාධක කිහිපයක් අන්තර්ගත ය.",
+        statements: [
+          "A - වෙළෙඳුන් වෘත්තීය වශයෙන් සංවිධානය වීම",
+          "B - මුදල් භාවිතයට පැමිණීම",
+          "C - වෙළඳ නගර බිහිවීම",
+          "D - කෘෂිකර්මාන්තය ජීවනෝපාය වීම",
+          "E - අන්තර්ජාතික මාර්ග පද්ධතියක් බිහිවීම"
+        ],
+        tail: "ඉහත සඳහන් ප්‍රකාශ අතුරින් බුද්ධකාලීන භාරතීය සමාජය වාණිජකරණයට හා නාගරීකරණයට නතු වූ බව තහවුරු කෙරෙන සාධක තුනක් ඇතුළත් වරණය තෝරන්න.",
+        options: [
+          "A, B සහ C",
+          "A, B සහ D",
+          "A, C සහ D",
+          "B, C සහ D",
+          "C, D සහ E"
+        ],
+        correct: 1,
+        explanation: "ශ්‍රේණි (Guilds) ලෙස වෙළෙඳුන් සංවිධානය වීම (A), කහවණු/කාසි වැනි මුදල් භාවිතය (B) සහ සැවැත්, රජගහ, විසාලා වැනි වෙළඳ නගර බිහිවීම (C) වාණිජකරණය හා නාගරීකරණය තහවුරු කරන ප්‍රධාන සාධක වේ."
+      },
+      {
+        id: 3,
+        stem: "“පෘථිවියේ සියලු ප්‍රාණීන් මරා එක ම මස් ගොඩක් කළ ද ඒ හේතුවෙන් උපදනා පාපයක් නැතැ”යි ඉගැන්වූ බුද්ධකාලීන ආගමික ශාස්තෘවරයා වූයේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "අජිත කේසකම්බලී ය.",
+          "පූරණ කස්සප ය.",
+          "මක්ඛලී ගෝසාල ය.",
+          "පකුධ කච්චායන ය.",
+          "සංජය බෙල්ලට්ඨිපුත්ත ය."
+        ],
+        correct: 2,
+        explanation: "අහේතුකවාදී/අකිරියවාදී ශාස්තෘවරයකු වූ පූරණ කස්සප තුමා කුසලාකුසල කර්ම හා ඒවායේ විපාක ප්‍රතික්ෂේප කරමින් මෙම ඉගැන්වීම කළේ ය."
+      },
+      {
+        id: 4,
+        stem: "බුද්ධකාලීන භාරතීය දේශපාලන තොරතුරු ගවේෂණයේදී ප්‍රකට ව පෙනෙන වැදගත් සංකල්පයක් ලෙස “මත්ස්‍ය න්‍යාය” හඳුනාගත හැකි ය. එය",
+        statements: [],
+        tail: "",
+        options: [
+          "රටවැසියන් පාලනය කිරීමේ ක්‍රමවේදය හා සම්බන්ධ න්‍යායකි.",
+          "රාජ්‍යයක සම්පත් බෙදී යායුතු ආකාරය පිළිබඳ න්‍යායකි.",
+          "මහාරාජ්‍යයන්ගේ දේශසීමා පුළුල් කර ගැනීමට ක්‍රියාත්මක කරන ලද න්‍යායකි.",
+          "අසල්වැසි රාජ්‍යයන් හා සුහද ව කටයුතු කිරීම පිළිබඳ න්‍යායකි.",
+          "කුඩා රාජ්‍යයන්ගේ දේශසීමා පුළුල් කර ගැනීමට ක්‍රියාත්මක කරන ලද න්‍යායකි."
+        ],
+        correct: 3,
+        explanation: "ජලයේදී විශාල මත්ස්‍යයන් කුඩා මත්ස්‍යයන් ගිල දමන්නාක් මෙන්, බලවත් මහා රාජ්‍යයන් දුබල කුඩා රාජ්‍යයන් යටත් කරගනිමින් දේශසීමා පුළුල් කර ගැනීම 'මත්ස්‍ය න්‍යාය' (Matsya Nyaya) ලෙස හැඳින්වේ."
+      },
+      {
+        id: 5,
+        stem: "බ්‍රාහ්මණ ආගමික ඉගැන්වීම් අනුව වානප්‍රස්ථ ආශ්‍රමයේදී තවුස්දම් රැකීම සඳහා වනගත වන විට සිය අභිමතය පරිදි බිරිඳ ද කැටුව යා හැකි විය. එම අනුමැතිය ලැබුණේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "බ්‍රාහ්මණ වර්ණයට පමණි.",
+          "බ්‍රාහ්මණ හා ක්ෂත්‍රිය වර්ණ දෙකට පමණි.",
+          "ක්ෂත්‍රිය හා වෛශ්‍ය වර්ණ දෙකට පමණි.",
+          "බ්‍රාහ්මණ, ක්ෂත්‍රිය හා වෛශ්‍ය වර්ණ තුනට පමණි.",
+          "බ්‍රාහ්මණ, ක්ෂත්‍රිය, වෛශ්‍ය හා ශුද්‍ර වර්ණ හතරටම ය."
+        ],
+        correct: 4,
+        explanation: "චතුරාශ්‍රම ධර්මය අදාළ වූයේ ද්විජ (බ්‍රාහ්මණ, ක්ෂත්‍රිය, වෛශ්‍ය) යන වර්ණ තුනට පමණි. එබැවින් වානප්‍රස්ථ අවස්ථාවේදී බිරිඳ කැටුව යාමේ අවසරය එම වර්ණ තුනට හිමි විය."
+      },
+      {
+        id: 6,
+        stem: "බුදුසසුනේ අගසව් තනතුරු ලැබූ සැරියුත් මුගලන් දෙනම බුදුරදුන්ගේ ශ්‍රාවකයන් වීමට පෙර අයත් ව සිටියේ",
+        statements: [],
+        tail: "",
+        options: [
+          "ජෛන ආගමික සම්ප්‍රදායට ය.",
+          "ජටිල",
+          "පරිබ්‍රාජක",
+          "ආජීවක",
+          "අචේලක"
+        ],
+        correct: 3,
+        explanation: "සැරියුත් හා මුගලන් දෙනම මුලින් සංජය බෙල්ලට්ඨිපුත්ත යටතේ සිටි පරිබ්‍රාජක සම්ප්‍රදායට අයත් ව සිට පසුව බුදුරදුන් වෙත පැමිණියහ."
+      },
+      {
+        id: 7,
+        stem: "පහත සඳහන් ප්‍රකාශ හොඳින් කියවන්න.",
+        statements: [
+          "A - සියලු සැප දුක් පෙර කරන ලද කර්මයට අනුව සිදු වේ.",
+          "B - දුකින් නිදහස් වීම සඳහා පෙර කරන ලද කර්ම ගෙවා දැමිය යුතු අතර නව කර්ම නො කළ යුතු ය.",
+          "C - කාය දණ්ඩය වඩාත් ප්‍රබල වේ.",
+          "D - සියලු ඇල්දියෙන් වැළකීම උසස් ශීලයකි.",
+          "E - නිත්‍ය වූ ආත්මයක් ඇත."
+        ],
+        tail: "ඉහත සඳහන් ප්‍රකාශ අතුරින් නිගණ්ඨනාතපුත්ත ආචාර්යවරයාගේ ඉගැන්වීම් වැඩි ම ප්‍රමාණයක් ඇතුළත් වරණය තෝරන්න.",
+        options: [
+          "A, B සහ C",
+          "A, B සහ D",
+          "A, C සහ D",
+          "A, B, C සහ E",
+          "A, B, C, D සහ E යන සියල්ල ම"
+        ],
+        correct: 1,
+        explanation: "නිගණ්ඨනාතපුත්ත (මහාවීර) ඉගැන්වීම් අනුව පූර්ව කර්මයෙන් සැප දුක් සිදු වන බව (A), තපසින් පැරණි කර්ම ගෙවා අලුත් කර්ම නොකිරීමෙන් නිදහස ලැබෙන බව (B), සහ සීත ජලය/ඇල්දිය භාවිතයෙන් වැළකීම/සංවර වීම (D) වැදගත් වේ."
+      },
+      {
+        id: 8,
+        stem: "හිස් තැනට වඩාත් සුදුසු වාක්‍යය තෝරන්න.",
+        statements: [
+          "බුද්ධකාලීන ශ්‍රමණ සම්ප්‍රදායට ඇතුළත් ජටිලයෝ ...................."
+        ],
+        tail: "",
+        options: [
+          "අතින් දණ්ඩක් ගෙන සිටි අතර, අත්තකිලමථානුයෝගී ව උග්‍ර තපස් ව්‍රත අනුගමනය කළහ.",
+          "තමා කෙළෙස් ගැටවලින් තොර යැයි කියා සිටියහ.",
+          "ගිනි දෙවියන් පිදීමට හා උදක පාරිශුද්ධියට ප්‍රමුඛතාවක් ලබාදුන්හ.",
+          "සන්සුන් ඉඳුරන් ඇති කසාවත් දරන සංවර පිරිසක් වූහ.",
+          "ශ්වේතාම්බර හා දිගම්බර යනුවෙන් දෙපිරිසක් ලෙස උග්‍ර තපස් ව්‍රත අනුගමනය කළහ."
+        ],
+        correct: 3,
+        explanation: "උරුවෙල කාශ්‍යප, නදී කාශ්‍යප, ගයා කාශ්‍යප ආදී ජටිල තාපසයෝ ගිනි පූජාවට හා ගංගා/ජල ස්නානයෙන් සිදුවන පාරිශුද්ධියට මුල් තැන දුන්හ."
+      },
+      {
+        id: 9,
+        stem: "“බඹ සුර යකුන් ... තද ... දමනය කර තමන් ... ලද ...”",
+        statements: [],
+        tail: "ඉහත සඳහන් කවියෙන් විස්තර වන බුදුගුණය නම් කරන්න.",
+        options: [
+          "විජ්ජාචරණ සම්පන්න",
+          "පුරිසදම්මසාරථී",
+          "ලෝකවිදූ",
+          "සත්ථා",
+          "භගවා"
+        ],
+        correct: 2,
+        explanation: "දමනය කළ යුතු පුරුෂයන් (බ්‍රහ්ම, දේව, යක්ෂ, මනුෂ්‍ය ආදීන්) මනා ව දමනය කිරීමේ අසමසම හැකියාව 'පුරිසදම්මසාරථී' බුදුගුණයෙන් පැවසේ."
+      },
+      {
+        id: 10,
+        stem: "“බුදුරජාණන් වහන්සේ ලෞකික ආශා නමැති ගිනිගත් නිවස තුළ දැවෙන දරුවන් බේරා ගැනීමට මාර්ග යොදන්නා වූත්, බේරා ගැනීමෙන් පසු නිර්වාණය නමැති ආරක්ෂක ස්ථානයට මග පෙන්වන්නා වූත් පියකු බඳු ය.”",
+        statements: [],
+        tail: "බුදුරජාණන් වහන්සේ පිළිබඳ මෙම ඇගයීම සිදුකරන ලද්දේ කවුරුන් විසින් ද?",
+        options: [
+          "මහාචාර්ය ලක්ෂ්මී නරසු",
+          "මහාචාර්ය සොණ්ඩර්ස්",
+          "එඩ්වින් ආර්නෝල්ඩ්",
+          "ඇල්බට් අයින්ස්ටයින්",
+          "මැක්ස් මුලර්"
+        ],
+        correct: 1,
+        explanation: "බුදුරජාණන් වහන්සේගේ මහා කරුණාව හා මඟපෙන්වීම ගිනිගත් නිවසකින් දරුවන් බේරාගන්නා පියකුට උපමා කර ඇගයීම සිදු කළේ මහාචාර්ය ලක්ෂ්මී නරසු විසිනි."
+      },
+      {
+        id: 11,
+        stem: "“ඵුට්ඨස්ස ලෝක ධම්මේහි චිත්තං යස්ස න කම්පති” යන මංගල සූත්‍රාගත ප්‍රකාශයෙන් ප්‍රකට කෙරෙන මංගල කරුණ බුදුරජාණන් වහන්සේගේ ................ සමාන වේ.",
+        statements: [],
+        tail: "",
+        options: [
+          "පද්මාකාර ජීවිතයට",
+          "අරහං බුදු ගුණයට",
+          "මහා ප්‍රඥාවට",
+          "මහා කරුණාවට",
+          "තාදී ගුණයට"
+        ],
+        correct: 5,
+        explanation: "අටලෝ දහමින් සිත කම්පා නොවී සමබර ව පැවතීම 'තාදී ගුණය' ලෙස හැඳින්වේ."
+      },
+      {
+        id: 12,
+        stem: "පහත දැක්වෙන්නේ විශාඛා මහෝපාසිකාවගේ හා නකුලමාතාවගේ චරිත කථාවලට අදාළ ප්‍රකාශ පහකි.",
+        statements: [
+          "A - අගතනතුරු ලබා තිබීම",
+          "B - ස්වාමියාගේ පියාණන්ට ධර්මාවබෝධය සඳහා මගපෙන්වීම",
+          "C - සොළොස්වසක් තිස්සේ ගෘහස්ථ බ්‍රහ්මචරියාව පිරීම",
+          "D - ආරාම තනා බුදුරදුන්ට පූජා කිරීම",
+          "E - මාර්ගඵල වලට පත් වී සිටීම"
+        ],
+        tail: "ඉහත ප්‍රකාශ අතුරින් විශාඛා මහෝපාසිකාවගේ හා නකුලමාතාවගේ චරිත කථාවලට පොදු වූ ප්‍රකාශ දෙක පමණක් ඇතුළත් වරණය කුමක්ද?",
+        options: [
+          "A සහ B",
+          "A සහ C",
+          "A සහ D",
+          "A සහ E",
+          "B සහ C"
+        ],
+        correct: 4,
+        explanation: "දෙදෙනාම බුදුසසුනේ උපාසිකාවන් අතර අගතනතුරු ලැබූවන් වන අතර (A), සෝතාපන්න ආදී මාර්ගඵල ලබා සිටි ශ්‍රාවිකාවන් ද වූහ (E)."
+      },
+      {
+        id: 13,
+        stem: "පහත දැක්වෙන්නේ බුද්ධකාලීන ආගමික හා දාර්ශනික පසුබිම තුළ ප්‍රකට ව පැවති ඉගැන්වීම් කිහිපයකි.",
+        statements: [
+          "A - දේව නිර්මාණවාදය",
+          "B - නියතිවාදය",
+          "C - පුබ්බේකතහේතුවාදය",
+          "D - අධිච්චසමුප්පන්නවාදය",
+          "E - අමරාවික්ඛේපවාදය"
+        ],
+        tail: "අග්ගඤ්ඤ සූත්‍රාගත විවරණයෙන් ප්‍රතික්ෂේප වන බ්‍රාහ්මණ සමාජ සංස්ථාවන්ගේ ප්‍රභවය හා විකාශය පිළිබඳ ඉගැන්වීම ඇතුළත් වරණය වන්නේ කුමක් ද?",
+        options: [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        correct: 1,
+        explanation: "බ්‍රහ්මයාගේ මුඛයෙන් බමුණන් ආදී කුල මැවුණේ ය යන දේව නිර්මාණවාදී බ්‍රාහ්මණ මතය අග්ගඤ්ඤ සූත්‍රය මගින් තාර්කික ව ප්‍රතික්ෂේප කෙරේ."
+      },
+      {
+        id: 14,
+        stem: "බුදු දහම කම්මවාදී, කිරියවාදී, විරියවාදී ධර්මයකි. එබැවින් පුද්ගලයා විසින් සචේතනික ව සිදුකරනු ලබන හොඳ-නරක ක්‍රියාවල විපාකය කර්තෘ විසින් ම දැරිය යුතුබව බුදුසමයේ ස්ථාවරයයි. සචේතනික ක්‍රියාවේ විපාකය කර්තෘ වෙත පැවරෙන බැවින් ක්‍රියාව කරන්නාට ඒ සඳහා ................. පවත්නා බව බුදුසමයේ පිළිගැනීමයි.",
+        statements: [],
+        tail: "",
+        options: [
+          "ස්වච්ඡන්දතාවක්",
+          "විපාකයක්",
+          "විනිශ්චයක්",
+          "උත්තේජනයක්",
+          "අධිෂ්ඨානයක්"
+        ],
+        correct: 1,
+        explanation: "සචේතනික ක්‍රියාවලට කර්තෘ වගකිව යුතු බැවින් පුද්ගලයාට තම ක්‍රියා තෝරා ගැනීමේ ස්වච්ඡන්දතාවක් (Moral agency / free will) පවතින බව බුදුසමය පිළිගනී."
+      },
+      {
+        id: 15,
+        stem: "පාලන තන්ත්‍රයේ යහපැවැත්ම පිණිස පාලකයා විසින් අනුගමනය කළයුතු දේශපාලන මූලධර්ම රැසක් බෞද්ධ දේශපාලන දර්ශනයේ අන්තර්ගත වේ. එහෙත් ඇතැම් පාලකයෝ තම ඥාතීන්ට හා හිතවතුන්ට පක්ෂග්‍රාහී ව කටයුතු කිරීමෙන් හා විරුද්ධවාදීන්ගෙන් පළි ගනිමින් වෛර සහගත ව කටයුතු කිරීමෙන් රාජ්‍යය හා ජනතාව පරිහානියට පත් කරති. මෙවැනි තත්ත්වයක් ඇතිවීමට වඩාත් ම බලපෑ හැකි හේතුව ලෙස හඳුනාගත හැක්කේ පාලකයන්",
+        statements: [],
+        tail: "",
+        options: [
+          "සතර සංග්‍රහ වස්තු අනුගමනය නො කිරීමයි.",
+          "පඤ්චශීල ප්‍රතිපදාව අනුගමනය නො කිරීමයි.",
+          "ලෝක පාලන ධර්ම අනුව කටයුතු නො කිරීමයි.",
+          "සප්ත අපරිහානිය ධර්ම අනුගමනය නො කිරීමයි.",
+          "සතර අගතියෙන් අගතියට යාමයි."
+        ],
+        correct: 5,
+        explanation: "ඡන්ද (පක්ෂග්‍රාහීත්වය), ද්වේෂ (තරහ/වෛරය), භය සහ මෝහ යන සතර අගතියෙන් අගතියට යාම පාලකයන්ගේ අයුක්තිසහගත ක්‍රියා කලාපයට ප්‍රධාන හේතුව වේ."
+      },
+      {
+        id: 16,
+        stem: "බෞද්ධ දේශපාලන සිද්ධාන්ත අනුව පාලකයන් මහජනතාවගේ ප්‍රශ්න හා දුක් පීඩාවන් පිළිබඳ සංවේදී ව හා නම්‍යශීලී ව ක්‍රියා කළ යුතු ය. දශ රාජධර්ම අතර මෙම අදහස ඇතුළත් රාජධර්මය ලෙස හඳුනාගත හැක්කේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "ඉවසීමයි.",
+          "පරිත්‍යාගයයි.",
+          "මෘදුබවයි.",
+          "ඍජු බවයි.",
+          "විරෝධාකල්ප නො දැරීමයි."
+        ],
+        correct: 3,
+        explanation: "දශ රාජධර්මවල එන 'අජ්ජව' (මෘදුබව / සංවේදී හා නම්‍යශීලී බව) මගින් ජනතාවගේ දුක් පීඩා තේරුම් ගෙන මෘදු ලෙස ක්‍රියා කිරීම අදහස් කෙරේ."
+      },
+      {
+        id: 17,
+        stem: "රාජ්‍ය පාලනයට අදාළ බෞද්ධ මූලාශ්‍රයාගත අදහස් ඇතුළත් පහත සඳහන් ප්‍රකාශ කියවන්න.",
+        statements: [
+          "A - දරිද්‍රතාවෙන් පීඩා විඳින ජනතාවට යහපත් ආර්ථීකයක් ගොඩනගා ගැනීමට අනුග්‍රහ දැක්විය යුතු ය.",
+          "B - තම රටෙහි වෙසෙන උගත් මහණ බමුණන්ගේ අවවාද අනුශාසනා ලබාගත යුතු ය.",
+          "C - වැඩිහිටියන්ට ගරු බුහුමන් කළයුතු අතර ඔවුන්ගේ වචනවලට සවන් දියයුතු ය.",
+          "D - රට තුළ උද්ගත වන අපරාධ මර්දනය කොට ජනතාවට බියෙන් තොර ව ජීවත්වීමට අවශ්‍ය පරිසරය සකස් කළයුතු ය.",
+          "E - ඒ ඒ ක්ෂේත්‍රවල දක්ෂතා හා හැකියාව ඇති පිරිස් හඳුනාගෙන අවශ්‍ය ප්‍රාග්ධනය, වැටුප්, ආහාර, යටිතල පහසුකම් ආදිය සැපයීමෙන් රටවැසියන්ගේ ආර්ථිකය නගා සිටුවිය යුතු ය."
+        ],
+        tail: "ඉහත සඳහන් ප්‍රකාශ අතුරින් දස සක්විතිවත්වලට ඇතුළත් නො වන ප්‍රකාශ දෙක ඇතුළත් වරණය තෝරන්න.",
+        options: [
+          "A සහ B",
+          "A සහ C",
+          "A සහ D",
+          "B සහ E",
+          "C සහ E"
+        ],
+        correct: 2,
+        explanation: "දස සක්විතිවත් තුළ දරිද්‍රතාව දුරු කිරීම (A) සහ අපරාධ මර්දනය (D) ඇතුළත් වන අතර, C සහ E වෙනත් සූත්‍රාගත (වජ්ජීන්ගේ අපරිහානිය ධර්ම / කූටදන්ත සූත්‍ර ආදී) කරුණු වේ."
+      },
+      {
+        id: 18,
+        stem: "පහත සඳහන් ප්‍රකාශ අතුරින් හොඳ-නරක ක්‍රියා විනිශ්චයෙහිලා යොදා ගැනෙන නිර්ණායකයක් ලෙස නොසැලකිය හැකි ප්‍රකාශය තෝරන්න.",
+        statements: [],
+        tail: "",
+        options: [
+          "තමා උපමා කොට ප්‍රාණඝාතාදී පාපක්‍රියාවලින් වැළකිය යුතු ය.",
+          "පරලොව යන පුද්ගලයන්ට පිහිටට පැමිණෙන්නේ පින බැවින් පිංකම් කළයුතු ය.",
+          "විපාකය දුක් සහගත වේ නම් එබඳු ක්‍රියා සිදුකිරීමෙන් වැළකිය යුතු ය.",
+          "කැඩපතකින් තම සිරුර නිරීක්ෂණය කරන්නා සේ කායික, වාචික හා මානසික ක්‍රියා ප්‍රත්‍යවේක්ෂා කළයුතු ය.",
+          "රාග, ද්වේෂ, මෝහ සහගත ක්‍රියා පාප ක්‍රියා ලෙස තීරණය කළයුතු ය."
+        ],
+        correct: 2,
+        explanation: "(1) අත්තූපනායික ධර්මය, (3) කර්ම විපාක නිර්ණායකය, (4) අම්බලට්ඨික රාහුලෝවාද සූත්‍රයේ ප්‍රත්‍යවේක්ෂාව සහ (5) අකුසල මූල නිර්ණායකය යන සියල්ල හොඳ-නරක විනිශ්චයට අදාළ වන අතර (2) පුණ්‍ය කර්මවල ප්‍රතිලාභ පිළිබඳ ප්‍රකාශයකි."
+      },
+      {
+        id: 19,
+        stem: "“වෙසක් පොහෝ දින ගමේ විහාරස්ථානයට පැමිණි උපාසක උපාසිකාවෝ පෙහෙවස් සමාදන් වීමෙන් අනතුරුව ගාථා සජ්ඣායනය කරමින් උදෑසන ආහාර බුද්ධපූජාව පැවැත්වූහ. සියලු ලෝ සතුන් වෙත මෙත් සිත පතුරවමින් මෛත්‍රී භාවනාවේ යෙදුණු සිල්වත් පිරිස ධර්ම දේශනාවට සවන් දුන්නේ කර්ම ඵල විශ්වාසය පිළිබඳ සම්‍යග් දෘෂ්ටියෙහි පිහිටා ය.”",
+        statements: [],
+        tail: "ඉහත සඳහන් ප්‍රකාශය තුළ දශපුණ්‍යක්‍රියාවලින් කොපමණ ප්‍රමාණයක් අන්තර්ගත වේ ද?",
+        options: [
+          "දෙකක්",
+          "තුනක්",
+          "හතරක්",
+          "පහක්",
+          "හයක්"
+        ],
+        correct: 4,
+        explanation: "පෙහෙවස් සමාදන් වීම (ශීලමය), බුද්ධපූජාව (දානමය), මෛත්‍රී භාවනාව (භාවනාමය), ධර්ම දේශනාවට සවන් දීම (ධම්මස්සවණමය) සහ සම්‍යග් දෘෂ්ටිය (දිට්ඨිජුකර්මමය) යන දශපුණ්‍යක්‍රියා පහක් මෙහි ඇතුළත් වේ."
+      },
+      {
+        id: 20,
+        stem: "රිය සකට කඩ ඇණයක් නැති කල්හි රථයට ගමනක් නැත. කඩ ඇණය ඇති කල්හි ම රියෙහි මනා ගමනය සිදු වේ. එපරිද්දෙන් සමාජයක් යහපත් ආකාරයෙන් පැවතීමට අවශ්‍ය සාධක හතරක් බෞද්ධ ඉගැන්වීම්වල ඇතුළත් වේ. ඒවා ............. නමින් හැඳින්වේ.",
+        statements: [],
+        tail: "",
+        options: [
+          "සතර බ්‍රහ්ම විහරණ",
+          "සතර සංග්‍රහවස්තු",
+          "සතර අගති විරති",
+          "සතර කර්මක්ලේෂ",
+          "සතර සතිපට්ඨාන"
+        ],
+        correct: 2,
+        explanation: "දානය, පියවචනය, අත්ථචරියාව සහ සමානාත්මතාව යන සතර සංග්‍රහවස්තු රථයක කඩ ඇණය මෙන් සමාජ සංහිඳියාව හා යහපැවැත්ම රඳා පවත්වයි."
+      },
+      {
+        id: 21,
+        stem: "ගෘහස්ථ ජීවිතයේ ආචාර ධර්ම පිළිබඳ මෙන් ම ගිහියාගේ ආර්ථික කටයුතු පිළිබඳ ව ද වටිනා සදුපදේශයන් අන්තර්ගත සූත්‍රයක් ලෙස සිගාලෝවාද සූත්‍රය හඳුනා ගතහැකි ය. එහි දැක්වෙන ‘ඒකේන භෝගේ භුජෙය්‍ය...’ යනාදි ගාථාවෙන් පැහැදිලි වන්නේ ............. පිළිබඳ උපදේශයකි.",
+        statements: [],
+        tail: "",
+        options: [
+          "ධනෝපායනය",
+          "ධන කළමනාකරණය",
+          "ධන සංරක්ෂණය",
+          "ධන ආයෝජනය",
+          "ධන පරිභෝජනය"
+        ],
+        correct: 2,
+        explanation: "උපයන ධනයෙන් එක් කොටසක් පරිභෝජනයට, කොටස් දෙකක් ව්‍යාපාර/කටයුතුවලට යෙදවීමට සහ එක් කොටසක් ආපදා සඳහා ඉතිරි කිරීමට උපදෙස් දෙන මෙම ගාථාව ධන කළමනාකරණය පිළිබඳ වේ."
+      },
+      {
+        id: 22,
+        stem: "බුදුසමය අනුදත් පරිභෝජන දර්ශනයෙහි එන සංකල්ප අතුරින් ‘නිස්සරණ පඤ්ඤෝ' යන්නෙන් අදහස් කර ඇත්තේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "‘ගැති නො වී ධනය පරිහරණය කළයුතු ය’ යන්නයි.",
+          "‘මූර්ජා නො වී ධනය පරිහරණය කළයුතු ය’ යන්නයි.",
+          "‘ආදීනව දකිමින් ධනය පරිහරණය කළයුතු ය’ යන්නයි.",
+          "‘අත්හැරීමේ නුවණින් යුතු ව ධනය පරිහරණය කළයුතු ය’ යන්නයි.",
+          "‘දැඩි උපාදානයෙන් තොර ව ධනය පරිහරණය කළ යුතු ය’ යන්නයි."
+        ],
+        correct: 4,
+        explanation: "'නිස්සරණ පඤ්ඤෝ' යනු නික්ම යාමේ හෙවත් අත්හැරීමේ නුවණින් යුක්ත ව (බැඳී නොසිට) සම්පත් පරිහරණය කිරීමයි."
+      },
+      {
+        id: 23,
+        stem: "පරිසර සංරක්ෂණය පිළිබඳ ඉතා වැදගත් තොරතුරු ඇතුළත් සංයුත්තනිකායේ වනරෝප සූත්‍රයෙහි දිවා රෑ පිං වැඩෙන පරිසර හිතකාමී කටයුතු කිහිපයක් දක්වා තිබේ. පහත සඳහන් වරණ අතුරින් එම සූත්‍රයෙහි සඳහන් නො වන පිංකමක් වන්නේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "අම්බලම් ඉදිකිරීමයි.",
+          "වනාන්තර වැවීමයි.",
+          "පාලම් ඒ දඬු තැනීමයි.",
+          "පැන් පොකුණු තැනීමයි.",
+          "මංමාවත් තැනීමයි."
+        ],
+        correct: 1,
+        explanation: "වනරෝප සූත්‍රයේ වන වගා කිරීම (ආරාමරෝපා වනරෝපා), ඒ දඬු/පාලම් තැනීම, පැන් පොකුණු තැනීම සහ මංමාවත් තැනීම සඳහන් වන අතර අම්බලම් ඉදිකිරීම එහි සඳහන් නොවේ."
+      },
+      {
+        id: 24,
+        stem: "බුදුරජාණන් වහන්සේ තමන් වහන්සේ හඳුන්වා දීමේදී මඩෙන් ඉස්මතු ව ප්‍රබුද්ධ වන නෙළුම මඩෙහි යළි නො ගැටී, පවිත්‍ර ව සුවඳවත් ව තිබෙන්නාක් මෙන්, තමන් ද කිලිටි වූ කාමභෝගී ජන සමාජයෙහි ඉපිද, ඉන් ඉස්මතු ව ශ්‍රේෂ්ඨ වූ සම්බුද්ධත්වයට පත් වූ බව දැක්වෙන උපමාවෙන් නිරූපණය වන්නේ උන්වහන්සේගේ",
+        statements: [],
+        tail: "",
+        options: [
+          "පද්මාකාර ජීවිතයයි.",
+          "තාදී ගුණයයි.",
+          "පරමාදර්ශී බවයි.",
+          "පරාර්ථකාමීත්වයයි.",
+          "පරිසර හිතකාමීත්වයයි."
+        ],
+        correct: 1,
+        explanation: "ලෝකයෙහි ඉපිද ලෝකයෙන් නොඇලී පවිත්‍ර ව සිටීම නෙළුම් මලකට උපමා කරමින් 'පද්මාකාර ජීවිතය' (දෝණ සූත්‍රය) ලෙස හැඳින්වේ."
+      },
+      {
+        id: 25,
+        stem: "පහත සඳහන් ප්‍රකාශ අවධානයෙන් කියවන්න.",
+        statements: [
+          "A - බුදුසසුන තුළ පැවැති විෂමතා දුරලීමට කාශ්මීරයේ කුණ්ඩලවන විහාරයේදී ධර්ම සංගායනාවක් පැවැත්වීම",
+          "B - එම සංගායනාව අවසානයේදී විභාෂා නමින් අටුවා ග්‍රන්ථ සම්පාදනය කිරීම",
+          "C - සංගායිත ධර්මය තඹපත්වල ලියා මඤ්ජුසාවක බහා ස්තූපයක තැන්පත් කිරීම",
+          "D - සංගායනාවෙන් අනතුරුව මධ්‍යාසියාව කේන්ද්‍රකර ගනිමින් ධර්ම ප්‍රචාරක වැඩ පිළිවෙළක් ඇරඹීම"
+        ],
+        tail: "ඉහත සඳහන් ප්‍රකාශ අතුරින් කණිෂ්ක රජතුමාගේ අනුග්‍රහයෙන් පවත්වන ලද සිවුවන ධර්ම සංගායනාවට අදාළ වැඩි ම කරුණු ගණනක් ඇතුළත් වරණය තෝරන්න.",
+        options: [
+          "A සහ B",
+          "A, B සහ C",
+          "A, B සහ D",
+          "B, C සහ D",
+          "A, B, C සහ D"
+        ],
+        correct: 2,
+        explanation: "කණිෂ්ක රජුගේ අනුග්‍රහයෙන් කාශ්මීරයේ කුණ්ඩලවන විහාරයේදී පැවති සංගායනාවේදී (A) 'මහා විභාෂා' අටුවා සම්පාදනය (B) සහ තඹපත්වල ලියා ස්තූපයක තැන්පත් කිරීම (C) සිදු විය."
+      },
+      {
+        id: 26,
+        stem: "ඒ ඒ දිශාවන්ට අයත් පුද්ගලයන් විසින් ඉටු කළයුතු යුතුකම් හා වගකීම් හැට එකක් සිගාලෝවාද සූත්‍රයේ ඇතුළත් වේ. ඉන් පහක් පහත දැක් වේ.",
+        statements: [
+          "A - කළ්‍යාණෙන මනසා අනුකම්පති (යහපත් සිතින් අනුකම්පා කිරීමෙන්)",
+          "B - පාපා නිවාරෙන්ති (පවින් වැළැක්වීමෙන්)",
+          "C - සිප්පං සික්ඛාපෙන්ති (ශිල්පීය ඥානය ලබාදීමෙන්)",
+          "D - කළ්‍යාණෙ නිවේසෙන්ති (යහපතෙහි යෙදවීමෙන්)",
+          "E - සුවිනීතං විනෙන්ති (මනාව හික්මවාලීමෙන්)"
+        ],
+        tail: "ඉහත සඳහන් ප්‍රකාශ අතුරින් දෙමාපියන් හා මහණ බමුණන් යන දෙපක්ෂයේ ම යුතුකමක් වන්නේ කුමක් ද?",
+        options: [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        correct: 2,
+        explanation: "දෙමාපියන්ගේ යුතුකම් අතරත් මහණ බමුණන්ගේ යුතුකම් අතරත් පොදුවේ දැක්වෙන ප්‍රධාන යුතුකම වන්නේ 'පාපා නිවාරෙන්ති' (පවින් වළක්වාලීම) යන්නයි."
+      },
+      {
+        id: 27,
+        stem: "පිරිහීමේ දොරටුවක් ලෙස පරාභව සූත්‍රයෙහි ඇතුළත් නො වන කරුණ වන්නේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "නින්දේ ඇලීමයි.",
+          "අලස බවයි.",
+          "සතර අගතියෙන් අගතියට යාමයි.",
+          "පිරිස් සමග කාලය ගත කිරීමයි.",
+          "නිතර කිපෙන සුළුබවයි."
+        ],
+        correct: 3,
+        explanation: "නින්දේ ඇලීම, අලස බව, කෝපය/කිපෙන සුළුබව සහ අසත්පුරුෂ ඇසුර පරාභව සූත්‍රයේ පිරිහීමේ කරුණු වන අතර 'සතර අගතියෙන් අගතියට යාම' එහි සඳහන් නොවේ."
+      },
+      {
+        id: 28,
+        stem: "පහත සඳහන් කරුණු අතුරින් මංගල සූත්‍රයෙහි ඇතුළත් මංගල කරුණක් වන්නේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "අල්ප කෘත්‍ය ඇති බවයි.",
+          "සැහැල්ලු පැවතුම් ඇති බවයි.",
+          "පෙර කළ පිං ඇති බවයි.",
+          "ශාන්ත වූ ඉන්ද්‍රියන් ඇති බවයි.",
+          "අනතිමානී බවයි."
+        ],
+        correct: 5,
+        explanation: "නිහතමානී බව හෙවත් නිවතමානී/අනතිමානී බව ('නිවාතෝ ච නිඅතිමානෝ ච') මංගල සූත්‍රයේ සඳහන් මංගල කරුණකි."
+      },
+      {
+        id: 29,
+        stem: "“අත්තානං චේ පියං ජඤ්ඤා / රක්ඛෙය්‍ය නං සුරක්ඛිතං / .................................”",
+        statements: [],
+        tail: "මෙම ධම්මපද ගාථාවේ හිස් තැනට සුදුසු පදය තෝරන්න.",
+        options: [
+          "තං වෙ පරම දුක්කරං",
+          "පටිජග්ගෙය්‍ය පණ්ඩිතො",
+          "පුරාණානි අනුත්ථුනං",
+          "වජිරං' වමමයං මණං",
+          "සෙය්‍යො හොති න පාපියො"
+        ],
+        correct: 2,
+        explanation: "'අත්තානං චේ පියං ජඤ්ඤා රක්ඛෙය්‍ය නං සුරක්ඛිතං / තිණ්ණං අඤ්ඤතරං යාමං පටිජග්ගෙය්‍ය පණ්ඩිතො' යන ධම්මපද (අත්තවග්ග) ගාථාවේ දෙවන පාදයේ අවසන් කොටස 'පටිජග්ගෙය්‍ය පණ්ඩිතො' වේ."
+      },
+      {
+        id: 30,
+        stem: "පළමු ධර්ම සංගායනාවේදී ගනු ලැබූ තීරණයකට අනුව ධර්මධර හා විනයධර මහතෙරවරුන් ප්‍රධාන උන්වහන්සේලාගේ ශිෂ්‍යානුශිෂ්‍ය පරම්පරාවලට ධර්ම විනය කටපාඩමින් පවත්වාගෙන යාමට පවරන ලදී. ඵම තීරණයට අනුව අංගුත්තර නිකාය කටපාඩමින් පවත්වාගෙන යාමට පවරන ලද්දේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "ආනන්ද මහරහතන් වහන්සේ ප්‍රමුඛ ශිෂ්‍යානුශිෂ්‍ය පරම්පරාවටයි.",
+          "සැරියුත් මහරහතන් වහන්සේගේ ශිෂ්‍යානුශිෂ්‍ය පරම්පරාවටයි.",
+          "මහාකාශ්‍යප මහරහතන් වහන්සේ ප්‍රමුඛ ශිෂ්‍යානුශිෂ්‍ය පරම්පරාවටයි.",
+          "උපාලි මහරහතන් වහන්සේ ප්‍රමුඛ ශිෂ්‍යානුශිෂ්‍ය පරම්පරාවටයි.",
+          "අනුරුද්ධ මහරහතන් වහන්සේ ප්‍රමුඛ ශිෂ්‍යානුශිෂ්‍ය පරම්පරාවටයි."
+        ],
+        correct: 5,
+        explanation: "අංගුත්තර නිකායේ භාරකාරත්වය අනුරුද්ධ මහරහතන් වහන්සේ ප්‍රමුඛ ශිෂ්‍ය පරම්පරාවට පැවරිණි (දීඝ නිකාය ආනන්ද තෙරුන්ට, මජ්ඣිම නිකාය සැරියුත් තෙරුන්ගේ පරපුරට, සංයුත්ත නිකාය මහාකාශ්‍යප තෙරුන්ට)."
+      },
+      {
+        id: 31,
+        stem: "පළමු ධර්ම සංගායනාව පිළිබඳ චුල්ලවග්ග පාළියේ සඳහන් විස්තරයට අනුව මහාකාශ්‍යප හිමියන් සංගායනාව පැවැත්වීම පිළිබඳ යෝජනාව ඉදිරිපත් කරමින් සංගීතිකාරක භික්ෂූන් හමුවේ කරන ලද ප්‍රකාශය වන්නේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "“අනාගතයෙහි අධර්මය හා අවිනය ප්‍රබල වී ධර්මය හා විනය දුර්වල වේ” යන්නයි.",
+          "“අනාගතයෙහි ධර්මය හා විනය ප‍්‍රබල වී අධර්මය හා අවිනය දුර්වල වේ” යන්නයි.",
+          "“අනාගතයෙහි අධර්මවාදීන් හා අවිනයවාදීන් දුර්වල වී ධර්මවාදීන් හා විනයවාදීන් ප්‍රබල වේ” යන්නයි.",
+          "“අනාගතයෙහි ශාසනය තුළ ධර්ම විනය සම්බන්ධයෙන් බරපතල ගැටලු ඇති වේ” යන්නයි.",
+          "“සංගායනාවෙන් ශාසනය පිරිසිදු වන බැවින් අනාගතයෙහි ධර්ම විනය සම්බන්ධයෙන් ගැටලු ඇති නො වේ” යන්නයි."
+        ],
+        correct: 1,
+        explanation: "චුල්ලවග්ග පාළියේ පංචසතික ඛන්ධකයට අනුව, අනාගතයේදී අධර්මය හා අවිනය බලවත් වී ධර්මය හා විනය දුර්වල වීමට පෙර ධර්ම විනය සංගායනා කළ යුතු බව මහාකාශ්‍යප හිමියෝ පැවසූහ."
+      },
+      {
+        id: 32,
+        stem: "ප්‍රථම ධර්ම සංගායනාවේදී මුලින් විනය සංගායනා කිරීමට තීරණය කෙළේ",
+        statements: [],
+        tail: "",
+        options: [
+          "‘මුලින් ම විනය සංගායනා කළ යුතු යැ’යි බුද්ධ නියමයක් පැවති නිසා ය.",
+          "විනයධර භික්ෂූන්ගේ බලපෑම ප්‍රබල වූ නිසා ය.",
+          "‘ධර්මයට වඩා විනය උසස් යැ’යි සම්මතයක් පැවති නිසා ය.",
+          "විනය වනාහි ශාසනයේ ආයුෂ ලෙස සැලකූ නිසා ය.",
+          "ශාසනය තුළ විනය පිරිහී පැවති නිසා ය."
+        ],
+        correct: 4,
+        explanation: "'විනයෝ නාම සාසනස්ස ආයු' — විනය ශාසනයේ ආයුෂ වන බැවින් පළමුව විනය සංගායනා කිරීමට තීරණය විය."
+      },
+      {
+        id: 33,
+        stem: "දුසිල් භික්ෂූන් සමග විනය කර්ම කළ නො හැකි යැ’යි ධර්මාශෝක රාජ්‍ය සමයෙහි ශික්ෂාකාමී භික්ෂූහු විනය කර්ම සිදුකිරීමෙන් වැළකී සිටියහ. මෙම ගැටලුව විසඳීමෙහිලා අශෝක රජතුමා ගත් ප්‍රමුඛ පියවර කුමක් ද?",
+        statements: [],
+        tail: "",
+        options: [
+          "අශෝක රජතුමා මොග්ගලීපුත්ත තිස්ස මාහිමියන්ගෙන් කරුණු විමසා බැලීමයි.",
+          "විනය කර්ම කරන ලෙස රාජ නියෝගයක් නිකුත් කිරීමයි.",
+          "කරුණු සොයා බැලීමට ඇමතිවරයකු පත් කිරීමයි.",
+          "විනය කර්ම සිදු නො කරන්නේ නම් බුදුසසුනට රාජ්‍යානුග්‍රහය නො දීමට තීරණය කිරීමයි.",
+          "ගැටලුව විසඳීමට මහ තෙරවරුන් පස්නමකගෙන් යුතු උබ්බාහිකාවක් පත්කිරීමයි."
+        ],
+        correct: 3,
+        explanation: "සංඝභේදය හා විනය කර්ම නතර වීම පිළිබඳ කරුණු විමසීමට අශෝක රජතුමා මුලින් ඇමතිවරයකු පත් කර යැවී ය (පසුව මොග්ගලීපුත්ත තිස්ස තෙරුන්ගේ උපදෙස් පරිදි තෙවන සංගායනාව සිදු විය)."
+      },
+      {
+        id: 34,
+        stem: "ධර්මාශෝක අධිරාජයා බෞද්ධයකු වුව ද අනෙකුත් ආගමිකයන්ට අවශ්‍ය පහසුකම් සපයා දුන් බවත්, ආජීවකයන්ට ආරාම පූජා කළ බවත් සඳහන් වන්නේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "කාල්සි ගිරි ලිපියේ ය.",
+          "ගිරිනාර් ගිරි ලිපියේ ය.",
+          "බරාබර් ගිරි ලිපියේ ය.",
+          "භාබ්‍රෑ ගිරි ලිපියේ ය.",
+          "කන්දහාර් ගිරි ලිපියේ ය."
+        ],
+        correct: 3,
+        explanation: "බිහාරයේ බරාබර් (Barabar) ගුහා ලිපිවල අශෝක රජතුමා ආජීවක ආජීවකයන්ට ලෙන්/ආරාම පූජා කළ බව සඳහන් වේ."
+      },
+      {
+        id: 35,
+        stem: "භාරතීය බෞද්ධ විශ්වවිද්‍යාල හා සම්බන්ධ ප්‍රකාශ කිහිපයක් පහත දැක්වේ.",
+        statements: [
+          "A - මහල් නවයකින් හා මන්දිර තුනකින් සමන්විත පුස්තකාලයක් පැවතුණි.",
+          "B - ශ්‍රාවකයාන බුදුසමයේ කේන්ද්‍රස්ථානය විය.",
+          "C - ආකාශ වස්තු පර්යේෂණාගාරයක් තිබුණි.",
+          "D - විශ්වවිද්‍යාලය මධ්‍යයේ ‘විද්‍යාගෘහ’ නමින් ප්‍රධාන දේශන ශාලාවක් විය.",
+          "E - පුස්තකාල අරමුදලක් පිහිටුවා තිබුණි."
+        ],
+        tail: "ඉහත ප්‍රකාශ අතුරින් වික්‍රමශිලා විශ්වවිද්‍යාලය සම්බන්ධයෙන් නිවැරදි ප්‍රකාශය ඇතුළත් වරණය තෝරන්න.",
+        options: [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        correct: 4,
+        explanation: "වික්‍රමශිලා විශ්වවිද්‍යාලයේ මධ්‍යයේ 'විද්‍යාගෘහ' නමින් ප්‍රධාන දේශන ශාලාවක්/මධ්‍යස්ථානයක් පැවති බව සඳහන් වේ (මහල් නවයක පුස්තකාලය නාලන්දාවට අදාළ වේ)."
+      },
+      {
+        id: 36,
+        stem: "ප්‍රාග් බෞද්ධ යුගයේදී ලක්වැසියන් දෙවියන් පිළිබඳ විශේෂ ගෞරවාදරයක් දැක් වූ බවට සාධක හමු වේ. ඒ අනුව දඩයක්කරුවන්ට අධිපති දෙවියා ලෙස පූජනීයත්වයට පත්ව ඇත්තේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "කම්මාර දෙවියා ය.",
+          "විෂාධ දෙවියා ය.",
+          "පුරදේව දෙවියා ය.",
+          "උපුල්වන් දෙවියා ය.",
+          "සුමන දෙවියා ය."
+        ],
+        correct: 2,
+        explanation: "ප්‍රාග් බෞද්ධ ශ්‍රී ලංකාවේ වනාන්තර හා දඩයක්කරුවන් හා සම්බන්ධ විෂාධ දෙවියා පිළිබඳ විශ්වාස පැවති බව සඳහන් වේ."
+      },
+      {
+        id: 37,
+        stem: "ප්‍රාග් මහින්ද යුගයේදී ලක්දිව බෞද්ධයන් සිටින්නට ඇතැ යි අනුමාන කළ හැකි සාක්ෂි වංශකථා සාහිත්‍යයෙන් සොයාගත හැකි ය. මහින්දාගමනයට ආසන්නතම යුගයේදී එවැනි පිරිසක් සිටි බවට දැක්විය හැකි සාධකයක් වන්නේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "බුදුරජාණන් වහන්සේගේ ලංකාගමනයේදී විශාල පිරිසක් බෞද්ධයන් වී සිටීමයි.",
+          "හද්දකච්චානා කුමරියගේ සම්ප්‍රාප්තියයි.",
+          "මහාසුමන දෙවියන් ඇතුළු විශාල පිරිසක් බෞද්ධයන් වී සිටීමයි.",
+          "ගිරිහඬු සෑය බෞද්ධයන් විසින් නිමවා තිබීමයි.",
+          "මණිඅක්ඛික නාරජු ඇතුළු පිරිස බුදුසමය වැළඳ ගැනීමයි."
+        ],
+        correct: 2,
+        explanation: "මහින්දාගමනයට පෙර භද්දකච්චානා දේවියගේ පැමිණීම හා සබැඳි සාධක මගින් මහින්දාගමනයට ආසන්න යුගයේ බෞද්ධ සබඳතා/පිරිස් පිළිබඳ අදහස් විමසා බැලේ."
+      },
+      {
+        id: 38,
+        stem: "පහත දැක්වෙන ප්‍රකාශ හොඳින් කියවන්න.",
+        statements: [
+          "A - පඤ්චශීල ප්‍රතිපදාවට අනුගත ව රාජ්‍ය පාලනය කළ ආමණ්ඩගාමිණී රජතුමා මාඝාත ආඥාව පැනවූයේ ය.",
+          "B - සතර සංග්‍රහ වස්තු අනුගමනය කරමින් සතර අගතියෙන් තොර ව රාජ්‍යය පාලනය කළ බුද්ධදාස රජතුමා සතුන්ට පවා වෙදකම් කොට සුවපත් කෙළේ ය.",
+          "C - අවිහිංසා ප්‍රතිපදාව අනුගමනය කළ සිරිසඟබෝ රජතුමා මරණ දණ්ඩනයට නියමවූවන්ට පවා අභය දානය දුන්නේ ය.",
+          "D - බෞද්ධ රාජ්‍ය පාලන මූලධර්ම අනුව රාජ්‍ය පාලනය කළ වළගම්බා රජතුමා ශාසන ශෝධනයක් සිදුකොට කතිකාවතක් පිහිටුවී ය.",
+          "E - සතර සංග්‍රහ වස්තු අනුගමනය කළ සද්ධාතිස්ස රජතුමා අනුන්ගේ කුඹුරක කුලියට වැඩකොට උපයාගත් ධනයෙන් මහා සංඝයාට දන් පූජා කෙළේ ය."
+        ],
+        tail: "ඉහත ප්‍රකාශ අතුරින් සාවද්‍ය ප්‍රකාශය තෝරන්න.",
+        options: [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        correct: 4,
+        explanation: "වළගම්බා රජතුමා අභයගිරි විහාරය කරවීම හා ත්‍රිපිටකය ග්‍රන්ථාරූඪ කිරීමට සම්බන්ධ වන අතර, 'ශාසන ශෝධනයක් සිදුකොට කතිකාවතක් පිහිටුවීම' පසුකාලීන රජවරුන්ට (උදා: පරාක්‍රමබාහු/නිශ්ශංකමල්ල ආදී) අදාළ වේ."
+      },
+      {
+        id: 39,
+        stem: "මහසෙන් රජතුමා ලාංකික බුදුසමයේ සංවර්ධනය වෙනුවෙන් කටයුතු කළ බවට සාධකයක් ලෙස හඳුනාගත හැක්කේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "ජේතවන විහාරය ඉදිකොට භික්ෂූන්ට පූජා කිරීමෙනි.",
+          "විනය සංගායනාවක් පවත්වා ශාසන චිරස්ථිතිය ඇති කිරීමෙනි.",
+          "ශාසන විරෝධී භික්ෂූන් හැටදෙනෙකු තෝරා වෙර ලකුණු තබා රටින් පිටුවහල් කිරීමෙනි.",
+          "ත්‍රිපිටකය ග්‍රන්ථාරූඪ කිරීමට අනුග්‍රහය දැක්වීමෙනි.",
+          "රටපුරා දන්සල් විවෘත කොට භික්ෂු සංඝයාට දන්දීමෙනි."
+        ],
+        correct: 1,
+        explanation: "මහසෙන් රජතුමා ජේතවනාරාම විහාරය ඉදිකොට භික්ෂූන්ට පූජා කළේ ය (වැව් සෑදීම ද සිදු කළේ ය)."
+      },
+      {
+        id: 40,
+        stem: "පහතින් දැක්වෙන්නේ මහා විහාරය හා අහයගිරිය යන ආයතන දෙක සම්බන්ධ ප්‍රකාශ කිහිපයකි.",
+        statements: [
+          "A - පාලි අටුවාකරණය සඳහා බුද්ධඝෝෂ හිමියන්ට පහසුකම් සැලසීම",
+          "B - විනය සංගායනාවක් පැවැත්වීම",
+          "C - දළදා වහන්සේ පිළිගෙන පුද පූජා හා පෙරහැර පැවැත්වීම",
+          "D - ලෝවා මහා ප්‍රාසාදය ශාසනික විනයකර්ම සඳහා භාවිත කිරීම",
+          "E - රත්න ප්‍රාසාදය මහානාග තෙරුන්ට පූජා කිරීම"
+        ],
+        tail: "ඉහත ප්‍රකාශ අතුරින් අභයගිරි සම්ප්‍රදායට අයත් ප්‍රකාශ දෙක ඇතුළත් වරණය තෝරන්න.",
+        options: [
+          "A සහ B",
+          "A සහ C",
+          "B සහ D",
+          "C සහ D",
+          "C සහ E"
+        ],
+        correct: 5,
+        explanation: "දළදා වහන්සේ වැඩමවූ අවස්ථාවේ එය අභයගිරි විහාරයට වැඩමවා පුද පූජා පැවැත්වීම (C) සහ රත්න ප්‍රාසාදය සම්බන්ධ සිදුවීම් (E) අභයගිරි සම්ප්‍රදාය හා සම්බන්ධ වේ (A සහ D මහා විහාරයට අදාළ ය)."
+      },
+      {
+        id: 41,
+        stem: "ක්‍රි.ව. 11 වන සියවසේ ථෙරවාද බුදුසමය බුරුම දේශයේ ස්ථාපනය වන විට එහි රාජ්‍ය පාලනය කරන ලද්දේ ............. විසිනි.",
+        statements: [],
+        tail: "",
+        options: [
+          "කෙයං සිත්ථ රජතුමා",
+          "අනුරුද්ධ රජතුමා",
+          "නරපති සිටු රජතුමා",
+          "ධම්ම චේතිය රජතුමා",
+          "මින් දොන් මින් රජතුමා"
+        ],
+        correct: 2,
+        explanation: "බුරුමයේ (මියන්මාරයේ) පැගන් රාජධානියේ 11 වන සියවසේ ථෙරවාද බුදුසමය ස්ථාපනය කිරීමට මුල් වූයේ අනුරුද්ධ (Anawrahta) රජතුමා ය."
+      },
+      {
+        id: 42,
+        stem: "ප්‍රාග් බෞද්ධ චීන ජන ජීවිතය හැඩ ගැස් වූ ප්‍රධාන ආගමික සම්ප්‍රදාය දෙකක් පිළිබඳ තොරතුරු දැකගත හැකි ය. එම ආගමික සම්ප්‍රදාය දෙක වන්නේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "ෂින්තෝ සහ තාඕ දහමයි.",
+          "කොන්ෆියුසියස් සහ ෂින්තෝ දහමයි.",
+          "තාඕ සහ සෙන් දහමයි.",
+          "ෂින්තෝ සහ සෙන් දහමයි.",
+          "තාඕ සහ කොන්ෆියුසියස් දහමයි."
+        ],
+        correct: 5,
+        explanation: "ප්‍රාග් බෞද්ධ චීන සමාජය හා සංස්කෘතිය හැඩගැස්වූ ප්‍රධාන සම්ප්‍රදායයන් වූයේ තාඕවාදය (Taoism) සහ කොන්ෆියුසියස්වාදය (Confucianism) ය."
+      },
+      {
+        id: 43,
+        stem: "පහත සඳහන් ප්‍රකාශ අතුරින් ජපන් බුදුසමයට අදාළ ව නො ගැළපෙන ප්‍රකාශය තෝරන්න.",
+        statements: [],
+        tail: "",
+        options: [
+          "බොන යනු මළවුන් පිදීමේ උත්සවයකි.",
+          "ජෝදෝ යනු බුදුරදුන්ගේ බුද්ධතවය සිහිකරන උත්සවයකි.",
+          "හනමත්සුරි යනු බුදුරදුන්ගේ පරිනිර්වාණය සිහි කරන උත්සවයකි.",
+          "සුමිඑ යනු ජපන් සෙන් චිත්‍ර කලාවකි.",
+          "ඉකෙබන යනු සෙන් බුදුදහමේ ආභාසයෙන් ඇති වූ මල් කලාවකි."
+        ],
+        correct: 2,
+        explanation: "'ජෝදෝ' යනු ජපන් පිරිසිදු භූමි (Pure Land) බුදුසමයේ නිකායකි; එය බුද්ධත්වය සිහිකරන උත්සවයක් නොවේ."
+      },
+      {
+        id: 44,
+        stem: "ජපානයට බුදුසමය සම්ප්‍රාප්ත වූ විට එරට පරිපාලනයට සම්බන්ධ වී සිටි සොගා වංශිකයන් බුදුසමය මහත් හරසරින් පිළිගත් අතර, මොනොනොබෙ සහ නකතොමි වංශිකයෝ බුදුසමයට එරෙහි වූහ. ඔවුහු බුදුසමය ජපානයේ ස්ථාවර වීම වැළැක්වීම සඳහා නොයෙක් උපක්‍රම යෙදූහ. කාලය ගෙවී යත් ම පළමුවරට ජපානය තුළ බුදුසමය පිළිබඳ ධනාත්මක ආකල්පයක් වර්ධනය විය. ඊට හේතු වූ කරුණ වූයේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "මොනො නොබෙ සඃහ නකතොමි වංශිකයන් ද බුදුසමය වැළඳ ගැනීමයි.",
+          "බුදුසමයට හිරිහැර කිරීම හේතුවෙන් සමාජය තුළ වසංගත පැතිර යාමයි.",
+          "බුදුසමය හේතුවෙන් මළවුන් කෙරෙහි වූ බිය පහව යාමයි.",
+          "‘බුදු සමයට හිරිහැර කිරීමෙන් පැතිර ගිය වසංගතය උත්සන්න වී යැ’යි අදහසක් සමාජගත වීමයි.",
+          "‘බුදුසමයට ජපන් සංස්කෘතිය දියුණු කළ හැකි යැ’යි ජපන් සමාජයෙහි විශ්වාසයක් ගොඩනැගීමයි."
+        ],
+        correct: 4,
+        explanation: "බුදුපිළිම විනාශ කිරීම හා බුදුසමයට එරෙහි වීමෙන් පසු වසංගත රෝග පැතිර ගොස් උත්සන්න වූ බවට ඇති වූ විශ්වාසය නිසා බුදුසමය කෙරෙහි ධනාත්මක සැලකිල්ලක් ඇති විය."
+      },
+      {
+        id: 45,
+        stem: "බුද්ධ ප්‍රතිමාවක් නෙළීම පිණිස බුදුරදුන් ධරමාන කාලයේ ම අනේපිඬු සිටුතුමා විසින් අවසර ලබාගත් බව සඳහන් වන මූලාශ්‍රය වන්නේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "සමන්තපාසාදිකාවයි.",
+          "කාලිංග බෝධි ජාතකයයි.",
+          "මනෝරථ පූරණියයි.",
+          "චුල්ලවග්ගපාළියයි.",
+          "කෝසලබිම්බ වර්ණනාවයි."
+        ],
+        correct: 5,
+        explanation: "බුද්ධ ප්‍රතිමා නිර්මාණයේ ආරම්භය හා බැඳුණු පුරාවෘත්තයන් 'කෝසලබිම්බ වර්ණනාව' වැනි මූලාශ්‍රවල හමුවේ."
+      },
+      {
+        id: 46,
+        stem: "පොළොන්නරු ගල් විහාරයෙහි ඇති හිඳි පිළිමය පිළිබඳ අදාහස් දක්වන ආචාර්ය ආනන්ද කුමාරස්වාමි එහි ආසනය ............. යනුවෙන් හඳුන්වයි.",
+        statements: [],
+        tail: "",
+        options: [
+          "පද්මාසනය",
+          "වීරාසනය",
+          "භද්‍රාසනය",
+          "වජ්‍රාසනය",
+          "ස්වස්තික ආසනය"
+        ],
+        correct: 2,
+        explanation: "ආචාර්ය ආනන්ද කුමාරස්වාමි පොළොන්නරු ගල් විහාරයේ හිඳි බුද්ධ ප්‍රතිමාවේ ආසනය 'වීරාසනය' ලෙස හඳුන්වා දී ඇත."
+      },
+      {
+        id: 47,
+        stem: "බුදු, පසේ බුදු, මහරහත් සහ සක්විතිරජු යන ථූපාරහ පුද්ගලයින් සඳහා ස්තූප නිර්මාණය කළ යුතු යැ’යි බුදුරදුන් අනුදැන වදාළ දේශනාව ඇතුළත් වන්නේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "මහා පරිනිබ්බාණ සූත්‍රයේ ය.",
+          "මහාපදාන සූත්‍රයේ ය.",
+          "ලක්ඛණ සූත්‍රයේ ය.",
+          "පබ්බජ්ජා සූත්‍රයේ ය.",
+          "මහානිදාන සූත්‍රයේ ය."
+        ],
+        correct: 1,
+        explanation: "චතුවිධ ථූපාරහ පුද්ගලයන් (තථාගත, පච්චේකබුද්ධ, තථාගත සාවක, චක්කවර්තී රජ) පිළිබඳ සඳහන් වන්නේ මහා පරිනිබ්බාණ සූත්‍රයේ ය."
+      },
+      {
+        id: 48,
+        stem: "සඳකඩ පහණ සහ එහි ඇති කැටයම් පිළිබඳ විවිධ විද්වතුන් මත පළ කර තිබේ. ඒ අනුව ‘සඳකඩපහණ ගොඩනැගිලි දොරටු සැරසීමට යොදාගත් උපායක් හා පාදෝනියක් ලෙස දැක්විය හැකි ය.’ යන අදහස ඉදිරිපත් කරන ලද්දේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "සෙනරත් පරණවිතාන විසිනි.",
+          "එච්. සී. පී. බෙල් විසිනි.",
+          "ඩී. ටී. දේවේන්ද්‍ර විසිනි.",
+          "විනී විතාරණ විසිනි.",
+          "විලියම් ඊ. වෝඩ් විසිනි."
+        ],
+        correct: 3,
+        explanation: "සඳකඩ පහණ ගොඩනැගිලි පිවිසුම්/දොරටු හා සම්බන්ධ ගෘහ නිර්මාණාංගයක් හා පාදෝනියක් ලෙස ඩී. ටී. දේවේන්ද්‍ර විසින් විග්‍රහ කර ඇත."
+      },
+      {
+        id: 49,
+        stem: "ආමිස හා ප්‍රතිපත්ති යන පූජාවන්ගෙන් පුදසත්කාර ලැබීමට බුදුරදුන් සුදුසු වනබව විස්තර කරමින් රචිත කෘතිය පූජාවලියයි. එම ග්‍රන්ථයේ කතුවරයා වන්නේ,",
+        statements: [],
+        tail: "",
+        options: [
+          "බුද්ධපුත්‍ර හිමියන් ය.",
+          "විද්‍යාවක්‍රවර්තිය.",
+          "දෙවන පරාක්‍රමබාහු රජු ය.",
+          "ධර්මසේන හිමියන් ය.",
+          "ගුරුළුගෝමි පඬිතුමා ය."
+        ],
+        correct: 1,
+        explanation: "පූජාවලිය රචනා කරන ලද්දේ මයුරපාද පරිවේණාධිපති බුද්ධපුත්‍ර හිමියන් විසිනි."
+      },
+      {
+        id: 50,
+        stem: "බෞද්ධ සිතුවම් කලාවට අදාළ ව පහත දක්වා ඇති ප්‍රකාශ අවධානයෙන් කියවන්න.",
+        statements: [
+          "A - බුද්ධ, ධම්ම, සංඝ යන ත්‍රිවිධ රත්නය පිළිබඳ ශ්‍රද්ධාව හා භක්තිය ඇති කිරීම",
+          "B - සමාජයට දහම් පණිවුඩයක් ලබාදීම",
+          "C - සමාජයට උපදේශයක් ලබාදීම",
+          "D - අකුරු නො දත් ගැමි ජනතාවට බණකතා කියා දී සිතුවම් මගින් ඒවා අවබෝධ කර ගැනීමට සැලැස්වීම",
+          "E - ශාසනික හා ඓතිහාසික වශයෙන් වැදගත් පුවත් පිළිබඳ අවබෝධයක් ලබාදීම"
+        ],
+        tail: "ඉහත සඳහන් ප්‍රකාශ අතුරින් බෞද්ධ සිතුවම් කලාවෙන් අපේක්ෂිත අරමුණු වැඩි ම ගණනක් ඇතුළත් වරණය තෝරන්න.",
+        options: [
+          "A",
+          "A සහ B",
+          "A, B සහ C",
+          "A, B, C සහ D",
+          "A, B, C, D සහ E යන සියල්ල ම"
+        ],
+        correct: 5,
+        explanation: "ත්‍රිවිධ රත්නය කෙරෙහි ශ්‍රද්ධාව ඇති කිරීම, ධර්ම පණිවුඩ හා සදාචාර උපදේශ ලබාදීම, ජනතාවට කතා මගින් ධර්මය අවබෝධ කරවීම සහ ඓතිහාසික/ශාසනික පුවත් නිරූපණය යන සියල්ලම (A–E) බෞද්ධ සිතුවම් කලාවේ අරමුණු වේ."
+      }
+    ];
+
+    // Sinhala numerals for (1) to (5)
+    const SINHALA_OPT_LABELS = ["(1)", "(2)", "(3)", "(4)", "(5)"];
+    const EXAM_DURATION_SECONDS = 120 * 60; // 120 minutes
+
+    // Application State
+    let currentIndex = 0;
+    let mode = "instant"; // "instant" | "exam"
+    let userAnswers = Array(QUESTIONS.length).fill(null); // index 0..4 or null
+    let markedForReview = Array(QUESTIONS.length).fill(false);
+    let isSubmitted = false;
+    let reviewFilter = "all"; // "all" | "incorrect" | "correct"
+    let remainingSeconds = EXAM_DURATION_SECONDS;
+    let timerInterval = null;
+
+    /**
+     * Format seconds into MM:SS or HH:MM:SS string
+     */
+    function formatTime(sec) {
+      const safeSec = Math.max(0, sec);
+      const hrs = Math.floor(safeSec / 3600);
+      const mins = Math.floor((safeSec % 3600) / 60);
+      const secs = safeSec % 60;
+      if (hrs > 0) {
+        return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    /**
+     * Start or restart the 120-minute exam countdown timer
+     */
+    function startExamTimer() {
+      stopExamTimer();
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          stopExamTimer();
+          return;
+        }
+        remainingSeconds -= 1;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          stopExamTimer();
+          showBanner("විභාග කාලය (මිනිත්තු 120) අවසන් විය! ඔබේ පිළිතුරු ස්වයංක්‍රීය ව භාර දෙන ලදී.", "warning");
+          finalizeSubmission();
+        }
+      }, 1000);
+    }
+
+    function stopExamTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("timerDisplay");
+      if (el) {
+        el.textContent = formatTime(remainingSeconds);
+      }
+    }
+
+    /**
+     * Switch between 'instant' (Instant Check) and 'exam' (120-minute Exam Mode)
+     */
+    function switchMode(newMode) {
+      if (mode === newMode && !isSubmitted) return;
+      mode = newMode;
+
+      const btnInstant = document.getElementById("btnModeInstant");
+      const btnExam = document.getElementById("btnModeExam");
+      const timerBox = document.getElementById("timerBox");
+      const btnSubmitTop = document.getElementById("btnSubmitTop");
+      const liveScoreGrid = document.getElementById("liveScoreGrid");
+      const examHiddenScoreNote = document.getElementById("examHiddenScoreNote");
+
+      if (mode === "instant") {
+        btnInstant.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-amber-600 text-white shadow-sm";
+        btnExam.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70";
+        timerBox.classList.add("hidden");
+        timerBox.classList.remove("flex");
+        btnSubmitTop.classList.add("hidden");
+        stopExamTimer();
+
+        liveScoreGrid.classList.remove("hidden");
+        examHiddenScoreNote.classList.add("hidden");
+        showBanner("පිළිතුරු වහාම පරීක්ෂා කිරීමේ ආකෘතිය සක්‍රීය කර ඇත.", "info");
+      } else {
+        btnExam.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-amber-600 text-white shadow-sm";
+        btnInstant.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70";
+        timerBox.classList.remove("hidden");
+        timerBox.classList.add("flex");
+        btnSubmitTop.classList.remove("hidden");
+
+        if (!isSubmitted) {
+          startExamTimer();
+          liveScoreGrid.classList.add("hidden");
+          examHiddenScoreNote.classList.remove("hidden");
+        }
+        showBanner("විභාග ආකෘතිය (මිනිත්තු 120) ආරම්භ විය. අවසානයේ 'සියල්ල භාර දෙන්න' ක්ලික් කරන්න.", "info");
+      }
+
+      renderQuestion();
+      updateStatsAndNavigator();
+    }
+
+    /**
+     * Display a dismissible status banner
+     */
+    function showBanner(message, type = "info") {
+      const banner = document.getElementById("statusBanner");
+      const textEl = document.getElementById("statusBannerText");
+      banner.classList.remove("hidden", "bg-sky-50", "border-sky-200", "text-sky-900", "bg-amber-50", "border-amber-300", "text-amber-900");
+
+      if (type === "warning") {
+        banner.classList.add("bg-amber-50", "border-amber-300", "text-amber-900");
+      } else {
+        banner.classList.add("bg-sky-50", "border-sky-200", "text-sky-900");
+      }
+      textEl.textContent = message;
+    }
+
+    function hideBanner() {
+      document.getElementById("statusBanner").classList.add("hidden");
+    }
+
+    /**
+     * Navigate to question by 0-based index
+     */
+    function goToQuestion(index) {
+      if (index < 0 || index >= QUESTIONS.length) return;
+      currentIndex = index;
+
+      // Ensure quiz workspace is visible when navigating
+      if (isSubmitted) {
+        document.getElementById("resultsSection").classList.add("hidden");
+        document.getElementById("quizWorkspace").classList.remove("hidden");
+      }
+
+      renderQuestion();
+      updateStatsAndNavigator();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Toggle 'Mark for Review' state on current question
+     */
+    function toggleMarkForReview() {
+      markedForReview[currentIndex] = !markedForReview[currentIndex];
+      renderQuestion();
+      updateStatsAndNavigator();
+    }
+
+    /**
+     * Select an option (0..4) for the current question
+     */
+    function selectOption(optIndex) {
+      if (isSubmitted) return;
+      userAnswers[currentIndex] = optIndex;
+      renderQuestion();
+      updateStatsAndNavigator();
+    }
+
+    /**
+     * Clear selected answer for the current question
+     */
+    function clearCurrentAnswer() {
+      if (isSubmitted) return;
+      userAnswers[currentIndex] = null;
+      renderQuestion();
+      updateStatsAndNavigator();
+    }
+
+    /**
+     * Render current question stem, statements, options (1)-(5), and instant feedback if applicable
+     */
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const selected = userAnswers[currentIndex];
+      const isMarked = markedForReview[currentIndex];
+      const showAnswerNow = mode === "instant" || isSubmitted;
+
+      // Update badges
+      document.getElementById("qNumberBadge").textContent = `ප්‍රශ්නය ${q.id} / ${QUESTIONS.length}`;
+      const reviewPill = document.getElementById("qReviewPill");
+      const markReviewLabel = document.getElementById("markReviewLabel");
+
+      if (isMarked) {
+        reviewPill.classList.remove("hidden");
+        markReviewLabel.textContent = "සලකුණ ඉවත් කරන්න";
+      } else {
+        reviewPill.classList.add("hidden");
+        markReviewLabel.textContent = "පසුව බැලීමට සලකුණු කරන්න";
+      }
+
+      // Update Prev / Next button disabled states
+      document.getElementById("btnPrev").disabled = currentIndex === 0;
+      document.getElementById("btnNext").disabled = currentIndex === QUESTIONS.length - 1;
+
+      // Render Stem + Statements + Tail
+      const stemContainer = document.getElementById("qStemContainer");
+      stemContainer.innerHTML = "";
+
+      const stemP = document.createElement("p");
+      stemP.textContent = q.stem;
+      stemContainer.appendChild(stemP);
+
+      if (Array.isArray(q.statements) && q.statements.length > 0) {
+        const stmtBox = document.createElement("div");
+        stmtBox.className = "rounded-xl bg-slate-50 border border-slate-200 p-3.5 sm:p-4 space-y-1.5 text-sm sm:text-[15px] text-slate-800 font-normal";
+        q.statements.forEach((st) => {
+          const line = document.createElement("div");
+          line.textContent = st;
+          stmtBox.appendChild(line);
+        });
+        stemContainer.appendChild(stmtBox);
+      }
+
+      if (q.tail) {
+        const tailP = document.createElement("p");
+        tailP.className = "text-slate-900 font-semibold";
+        tailP.textContent = q.tail;
+        stemContainer.appendChild(tailP);
+      }
+
+      // Render Options (1) - (5)
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+
+      q.options.forEach((optText, idx) => {
+        const optNumber = idx + 1; // 1..5
+        const isSelected = selected === idx;
+        const isCorrectOpt = q.correct === optNumber;
+
+        let cardClass = "border-slate-200 bg-white hover:border-amber-400 hover:bg-amber-50/40 text-slate-800";
+        let badgeClass = "bg-slate-100 text-slate-700 border-slate-300";
+
+        if (showAnswerNow && selected !== null) {
+          if (isCorrectOpt) {
+            cardClass = "border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500";
+            badgeClass = "bg-emerald-600 text-white border-emerald-600";
+          } else if (isSelected && !isCorrectOpt) {
+            cardClass = "border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500";
+            badgeClass = "bg-rose-600 text-white border-rose-600";
+          }
+        } else if (isSelected) {
+          cardClass = "border-amber-600 bg-amber-50/80 text-slate-950 ring-1 ring-amber-600";
+          badgeClass = "bg-amber-600 text-white border-amber-600";
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isSubmitted;
+        btn.onclick = () => selectOption(idx);
+        btn.className = `option-card w-full text-left rounded-xl border p-3.5 sm:p-4 flex items-start gap-3.5 ${cardClass} ${isSubmitted ? "cursor-default" : "cursor-pointer"}`;
+
+        const numSpan = document.createElement("span");
+        numSpan.className = `w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 mt-0.5 ${badgeClass}`;
+        numSpan.textContent = SINHALA_OPT_LABELS[idx];
+
+        const txtSpan = document.createElement("span");
+        txtSpan.className = "text-sm sm:text-[15px] leading-relaxed flex-1";
+        txtSpan.textContent = optText;
+
+        btn.appendChild(numSpan);
+        btn.appendChild(txtSpan);
+        optionsContainer.appendChild(btn);
+      });
+
+      // Instant Feedback Box
+      const feedbackBox = document.getElementById("instantFeedbackBox");
+      const feedbackTitle = document.getElementById("feedbackTitle");
+      const feedbackCorrectBadge = document.getElementById("feedbackCorrectBadge");
+      const feedbackExplanation = document.getElementById("feedbackExplanation");
+
+      if (showAnswerNow && selected !== null) {
+        const userPickedCorrect = (selected + 1) === q.correct;
+        feedbackBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+        feedbackCorrectBadge.classList.remove("bg-emerald-100", "text-emerald-800", "bg-rose-100", "text-rose-800");
+
+        if (userPickedCorrect) {
+          feedbackBox.classList.add("bg-emerald-50", "border-emerald-200");
+          feedbackTitle.className = "font-bold text-sm sm:text-base text-emerald-800";
+          feedbackTitle.textContent = "නිවැරදියි! ✓";
+          feedbackCorrectBadge.classList.add("bg-emerald-100", "text-emerald-800");
+          feedbackCorrectBadge.textContent = `නිවැරදි පිළිතුර: (${q.correct})`;
+        } else {
+          feedbackBox.classList.add("bg-rose-50", "border-rose-200");
+          feedbackTitle.className = "font-bold text-sm sm:text-base text-rose-800";
+          feedbackTitle.textContent = "වැරදියි! ✗";
+          feedbackCorrectBadge.classList.add("bg-rose-100", "text-rose-800");
+          feedbackCorrectBadge.textContent = `නිවැරදි පිළිතුර: (${q.correct})`;
+        }
+
+        feedbackExplanation.textContent = q.explanation;
+      } else {
+        feedbackBox.classList.add("hidden");
+      }
+    }
+
+    /**
+     * Calculate score metrics
+     */
+    function calculateScore() {
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      QUESTIONS.forEach((q, i) => {
+        if (userAnswers[i] !== null) {
+          answeredCount += 1;
+          if ((userAnswers[i] + 1) === q.correct) {
+            correctCount += 1;
+          }
+        }
+      });
+
+      const wrongCount = QUESTIONS.length - correctCount;
+      const percentage = Math.round((correctCount / QUESTIONS.length) * 100);
+
+      return {
+        correctCount,
+        wrongCount,
+        answeredCount,
+        percentage,
+      };
+    }
+
+    /**
+     * Update progress bar, answered counters, live stats, and 1-50 navigator buttons
+     */
+    function updateStatsAndNavigator() {
+      const { correctCount, wrongCount, answeredCount, percentage } = calculateScore();
+
+      // Progress bar based on answered questions
+      const progressPct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById("progressBarFill").style.width = `${progressPct}%`;
+      document.getElementById("answeredCountLabel").textContent = `${answeredCount} / ${QUESTIONS.length} පිළිතුරු සපයා ඇත`;
+
+      // Live score display
+      document.getElementById("statCorrect").textContent = String(correctCount);
+      document.getElementById("statWrong").textContent = String(wrongCount);
+      document.getElementById("statPercent").textContent = `${percentage}%`;
+
+      // Navigator grid (1-50)
+      const navGrid = document.getElementById("navigatorGrid");
+      navGrid.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = String(q.id);
+        btn.onclick = () => goToQuestion(idx);
+
+        let classes = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+
+        if (isSubmitted) {
+          const picked = userAnswers[idx];
+          if (picked !== null && (picked + 1) === q.correct) {
+            classes = "bg-emerald-100 text-emerald-900 border-emerald-500 font-bold";
+          } else {
+            classes = "bg-rose-100 text-rose-900 border-rose-400 font-bold";
+          }
+        } else if (idx === currentIndex) {
+          classes = "bg-amber-600 text-white border-amber-700 font-bold shadow-xs";
+        } else if (markedForReview[idx]) {
+          classes = "bg-purple-100 text-purple-900 border-purple-400 font-semibold";
+        } else if (userAnswers[idx] !== null) {
+          classes = "bg-sky-100 text-sky-900 border-sky-400 font-semibold";
+        }
+
+        if (idx === currentIndex && isSubmitted) {
+          classes += " ring-2 ring-amber-500";
+        }
+
+        btn.className = `nav-btn h-10 rounded-xl border text-xs sm:text-sm flex items-center justify-center ${classes}`;
+        navGrid.appendChild(btn);
+      });
+    }
+
+    /**
+     * Open confirmation modal before submitting
+     */
+    function openConfirmSubmitModal() {
+      const { answeredCount } = calculateScore();
+      const unanswered = QUESTIONS.length - answeredCount;
+      const modal = document.getElementById("confirmModal");
+      const desc = document.getElementById("confirmModalDesc");
+
+      desc.textContent =
+        `ඔබ ප්‍රශ්න ${QUESTIONS.length} න් ${answeredCount} කට පිළිතුරු සපයා ඇත` +
+        (unanswered > 0 ? ` (ප්‍රශ්න ${unanswered} කට පිළිතුරු සපයා නොමැත). ` : ". ") +
+        `දැන් පිළිතුරු පත්‍රය භාර දී සම්පූර්ණ ප්‍රතිඵල සහ විවරණ බැලීමට කැමති ද?`;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeConfirmSubmitModal() {
+      const modal = document.getElementById("confirmModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /**
+     * Finalize submission and show score breakdown + full answer key & explanations
+     */
+    function finalizeSubmission() {
+      closeConfirmSubmitModal();
+      stopExamTimer();
+      isSubmitted = true;
+
+      document.getElementById("liveScoreGrid").classList.remove("hidden");
+      document.getElementById("examHiddenScoreNote").classList.add("hidden");
+
+      const { correctCount, wrongCount, percentage } = calculateScore();
+
+      document.getElementById("finalScoreText").textContent = `${correctCount} / ${QUESTIONS.length}`;
+      document.getElementById("finalPercentText").textContent = `${percentage}%`;
+      document.getElementById("finalCorrectText").textContent = String(correctCount);
+      document.getElementById("finalWrongText").textContent = String(wrongCount);
+
+      let msg = "හොඳ උත්සාහයක්! තවදුරටත් පුහුණු වීමෙන් ලකුණු මට්ටම තවත් ඉහළ නංවා ගත හැක.";
+      if (percentage >= 75) {
+        msg = "විශිෂ්ටයි! ඔබ 2024 බෞද්ධ ශිෂ්ටාචාරය I ප්‍රශ්න පත්‍රයේ ඉතා ඉහළ මට්ටමක සිටී.";
+      } else if (percentage >= 50) {
+        msg = "සතුටුදායක ප්‍රතිඵලයක්! වැරදි වූ ප්‍රශ්නවල විවරණ හොඳින් අධ්‍යයනය කරන්න.";
+      }
+      document.getElementById("resultGradeMessage").textContent = msg;
+
+      renderReviewList();
+      updateStatsAndNavigator();
+
+      document.getElementById("quizWorkspace").classList.add("hidden");
+      document.getElementById("resultsSection").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Return from results screen to inspect individual questions
+     */
+    function backToQuizReview() {
+      document.getElementById("resultsSection").classList.add("hidden");
+      document.getElementById("quizWorkspace").classList.remove("hidden");
+      renderQuestion();
+      updateStatsAndNavigator();
+    }
+
+    /**
+     * Filter review items ('all' | 'incorrect' | 'correct')
+     */
+    function setReviewFilter(filterName) {
+      reviewFilter = filterName;
+
+      const styles = {
+        active: "px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold",
+        inactive: "px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold",
+      };
+
+      document.getElementById("filterAll").className = filterName === "all" ? styles.active : styles.inactive;
+      document.getElementById("filterIncorrect").className = filterName === "incorrect" ? styles.active : styles.inactive;
+      document.getElementById("filterCorrect").className = filterName === "correct" ? styles.active : styles.inactive;
+
+      renderReviewList();
+    }
+
+    /**
+     * Render detailed question-by-question answer key & explanations
+     */
+    function renderReviewList() {
+      const container = document.getElementById("reviewListContainer");
+      container.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const picked = userAnswers[idx]; // 0..4 or null
+        const isRight = picked !== null && (picked + 1) === q.correct;
+
+        if (reviewFilter === "correct" && !isRight) return;
+        if (reviewFilter === "incorrect" && isRight) return;
+
+        const card = document.createElement("div");
+        card.className = `rounded-2xl border p-4 sm:p-5 space-y-3 ${
+          isRight ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30"
+        }`;
+
+        const topRow = document.createElement("div");
+        topRow.className = "flex flex-wrap items-center justify-between gap-2";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "font-bold text-slate-900 text-sm sm:text-base";
+        qTitle.textContent = `ප්‍රශ්නය ${q.id}: ${q.stem}`;
+
+        const statusBadge = document.createElement("span");
+        statusBadge.className = `text-xs font-bold px-2.5 py-1 rounded-full ${
+          isRight ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+        }`;
+        statusBadge.textContent = isRight ? "නිවැරදි ✓" : (picked === null ? "පිළිතුරු සපයා නැත" : "වැරදි ✗");
+
+        topRow.appendChild(qTitle);
+        topRow.appendChild(statusBadge);
+        card.appendChild(topRow);
+
+        const userPickedLabel = picked === null
+          ? "කිසිවක් තෝරා නැත"
+          : `(${picked + 1}) ${q.options[picked]}`;
+
+        const correctOptIdx = q.correct - 1;
+        const correctLabel = `(${q.correct}) ${q.options[correctOptIdx]}`;
+
+        const ansInfo = document.createElement("div");
+        ansInfo.className = "text-xs sm:text-sm space-y-1 text-slate-800";
+        ansInfo.innerHTML = `
+          <div><span class="font-semibold">ඔබේ පිළිතුර:</span> ${userPickedLabel}</div>
+          <div class="text-emerald-800"><span class="font-semibold">නිවැරදි පිළිතුර:</span> ${correctLabel}</div>
+        `;
+        card.appendChild(ansInfo);
+
+        const expBox = document.createElement("div");
+        expBox.className = "rounded-xl bg-white border border-slate-200 p-3 text-xs sm:text-sm text-slate-700 leading-relaxed";
+        expBox.innerHTML = `<span class="font-semibold text-slate-900">විවරණය: </span>${q.explanation}`;
+        card.appendChild(expBox);
+
+        container.appendChild(card);
+      });
+
+      if (container.children.length === 0) {
+        const emptyMsg = document.createElement("p");
+        emptyMsg.className = "text-sm text-slate-500 text-center py-6";
+        emptyMsg.textContent = "මෙම පෙරහන යටතේ ප්‍රශ්න නොමැත.";
+        container.appendChild(emptyMsg);
+      }
+    }
+
+    /**
+     * Reset all answers, flags, timer, and return to Question 1
+     */
+    function resetQuiz() {
+      stopExamTimer();
+      currentIndex = 0;
+      userAnswers = Array(QUESTIONS.length).fill(null);
+      markedForReview = Array(QUESTIONS.length).fill(false);
+      isSubmitted = false;
+      reviewFilter = "all";
+      remainingSeconds = EXAM_DURATION_SECONDS;
+      updateTimerDisplay();
+
+      document.getElementById("resultsSection").classList.add("hidden");
+      document.getElementById("quizWorkspace").classList.remove("hidden");
+
+      if (mode === "exam") {
+        startExamTimer();
+        document.getElementById("liveScoreGrid").classList.add("hidden");
+        document.getElementById("examHiddenScoreNote").classList.remove("hidden");
+      } else {
+        document.getElementById("liveScoreGrid").classList.remove("hidden");
+        document.getElementById("examHiddenScoreNote").classList.add("hidden");
+      }
+
+      renderQuestion();
+      updateStatsAndNavigator();
+      showBanner("ප්‍රශ්නාවලිය නැවත ආරම්භ කරන ලදී.", "info");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Initialize quiz on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderQuestion();
+      updateStatsAndNavigator();
+    });
+  </script>
+</body>
+</html>
